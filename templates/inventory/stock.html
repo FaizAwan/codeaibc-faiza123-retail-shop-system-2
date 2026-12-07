@@ -1,0 +1,23 @@
+{% extends "app_base.html" %}
+{% block title %}Stock | POS Shop{% endblock %}
+{% block content %}
+<h1 class="h2">Stock</h1>
+{% if is_owner %}
+<section class="card">
+  <h2 class="h4">Stock in / adjust</h2>
+  <form id="stock-form" class="form-inline" novalidate>
+    <label>Product ID <input name="product_id" type="number" min="1" required></label>
+    <label>Quantity <input name="quantity" type="number" required></label>
+    <label>Reason <input name="reason" type="text" maxlength="255"></label>
+    <button class="btn btn--primary" type="submit">Save</button>
+  </form>
+</section>
+{% endif %}
+<section class="card">
+  <h2 class="h4">Movements</h2>
+  <ul class="list" id="movement-list" aria-live="polite"></ul>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'js/stock.js' %}" defer></script>
+{% endblock %}

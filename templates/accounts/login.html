@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<div class="container mt-5" style="max-width: 400px;">
+  <h2 class="mb-4 text-center">Sign In</h2>
+  {% if form.errors %}
+    <div class="alert alert-danger">
+      Please correct the errors below.
+    </div>
+  {% endif %}
+  <form method="post" novalidate>
+    {% csrf_token %}
+    <div class="mb-3">
+      {{ form.username.label_tag }}
+      {{ form.username }}
+      {% if form.username.errors %}
+        <div class="text-danger">{{ form.username.errors }}</div>
+      {% endif %}
+    </div>
+    <div class="mb-3">
+      {{ form.password.label_tag }}
+      {{ form.password }}
+      {% if form.password.errors %}
+        <div class="text-danger">{{ form.password.errors }}</div>
+      {% endif %}
+    </div>
+    <button type="submit" class="btn btn-primary w-100">Login</button>
+  </form>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script type="module">
+  // The original template attempted to import a non‑existent module named 'environ',
+  // which caused the browser error: “Could not install in the browser (needs a real server): environ”.
+  // The login page does not need any environment variables at runtime, so we simply
+  // attach a small helper to handle form submission feedback without external imports.
+
+  // Example: show a toast on successful login redirect (handled server‑side).
+  // This script can be expanded later if client‑side behaviour is required.
+  console.log('Login page script loaded – no external imports needed.');
+</script>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "website/base_site.html" %}
+{% block content %}
+<section class="container section">
+  <h1>Features of our POS and retail shop system</h1>
+  <p class="lead">Everything a shop needs for daily billing, stock and cash control.</p>
+  <div class="grid grid--2">
+    <article class="card"><h2 class="h4">Barcode POS</h2><p>Scan with a USB or Bluetooth scanner, or use the camera where your browser supports it.</p></article>
+    <article class="card"><h2 class="h4">Receipts</h2><p>Print 80 mm thermal or A4 receipts with your shop name, items and payment breakdown.</p></article>
+    <article class="card"><h2 class="h4">Inventory</h2><p>Track stock, get low-stock alerts, record purchases and adjustments with full history.</p></article>
+    <article class="card"><h2 class="h4">Customers</h2><p>Find or add a customer in one step and see their purchase history.</p></article>
+    <article class="card"><h2 class="h4">Reports</h2><p>Daily sales, payment method split, items sold and gross profit, printable and exportable.</p></article>
+    <article class="card"><h2 class="h4">Cash reconciliation</h2><p>Expected cash, counted cash and variance for every drawer session.</p></article>
+    <article class="card"><h2 class="h4">Multi-user roles</h2><p>Owners manage everything. Cashiers only see the sale screen and their own work.</p></article>
+    <article class="card"><h2 class="h4">Security</h2><p>Hashed passwords, login rate limits, verified payments and private file storage.</p></article>
+    <article class="card"><h2 class="h4">Works on mobile</h2><p>Use it on a tablet at the counter or a phone on the shop floor.</p></article>
+  </div>
+  <div class="cta-row"><a class="btn btn--primary btn--lg" href="{% url 'website:contact' %}">Start now</a></div>
+</section>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "app_base.html" %}
+{% block title %}Daily report | POS Shop{% endblock %}
+{% block content %}
+<div class="page-head no-print">
+  <h1 class="h2">Daily report — {{ day|date:"d M Y" }}</h1>
+  <form method="get" class="form-inline">
+    <label>Date <input type="date" name="date" value="{{ day|date:'Y-m-d' }}"></label>
+    <button class="btn btn--ghost" type="submit">Show</button>
+  </form>
+  <button class="btn btn--primary" type="button" onclick="window.print()">Print</button>
+  <a class="btn btn--ghost" href="{% url 'api_daily_csv' %}?date={{ day|date:'Y-m-d' }}">Export CSV</a>
+</div>
+<section class="card">
+  <dl class="grid grid--4">
+    <div><dt>Sales count</dt><dd>{{ rep.sales_count }}</dd></div>
+    <div><dt>Gross</dt><dd>PKR {{ rep.gross }}</dd></div>
+    <div><dt>Discounts</dt><dd>PKR {{ rep.discounts }}</dd></div>
+    <div><dt>Tax</dt><dd>PKR {{ rep.tax }}</dd></div>
+    <div><dt>Net</dt><dd>PKR {{ rep.net }}</dd></div>
+    <div><dt>Voided</dt><dd>PKR {{ rep.voided_total }}</dd></div>
+    <div><dt>Refunds</dt><dd>PKR {{ rep.refunds }}</dd></div>
+    <div><dt>Cash total</dt><dd>PKR {{ rep.cash_total }}</dd></div>
+    {% if is_owner %}
+    <div><dt>Cost</dt><dd>PKR {{ rep.cost }}</dd></div>
+    <div><dt>Gross profit</dt><dd>PKR {{ rep.gross_profit }}</dd></div>
+    {% endif %}
+  </dl>
+</section>
+<section class="card">
+  <h2 class="h4">By payment method</h2>
+  <ul>{% for k, v in rep.by_method.items %}<li>{{ k }}: PKR {{ v }}</li>{% endfor %}</ul>
+</section>
+<section class="card">
+  <h2 class="h4">Cash reconciliation</h2>
+  <div class="table-wrap"><table class="table">
+    <thead><tr><th>Cashier</th><th>Opening</th><th>Expected</th><th>Counted</th><th>Variance</th></tr></thead>
+    <tbody>
+      {% for s in rep.cash_sessions %}
+      <tr><td>{{ s.cashier }}</td><td>{{ s.opening }}</td><td>{{ s.expected }}</td><td>{{ s.counted|default:"—" }}</td><td>{{ s.variance|default:"—" }}</td></tr>
+      {% empty %}<tr><td colspan="5">No cash sessions this day.</td></tr>{% endfor %}
+    </tbody>
+  </table></div>
+</section>
+<section class="card">
+  <h2 class="h4">Items sold</h2>
+  <div class="table-wrap"><table class="table">
+    <thead><tr><th>Item</th><th>Qty</th><th>Total</th></tr></thead>
+    <tbody>{% for i in rep.items %}<tr><td>{{ i.product_name }}</td><td>{{ i.qty }}</td><td>PKR {{ i.total }}</td></tr>{% empty %}<tr><td colspan="3">No items.</td></tr>{% endfor %}</tbody>
+  </table></div>
+</section>
+{% endblock %}

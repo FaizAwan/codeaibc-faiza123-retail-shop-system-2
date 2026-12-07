@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block robots %}noindex,nofollow{% endblock %}
+{% block body %}
+<div class="app">
+  <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+    <div class="sidebar__brand">POS Shop</div>
+    <nav>
+      {% if user.role == "owner" %}
+        <a href="{% url 'reports:owner_dashboard' %}">Dashboard</a>
+        <a href="{% url 'sales:pos' %}">Sell (POS)</a>
+        <a href="{% url 'catalog:products' %}">Products</a>
+        <a href="{% url 'catalog:customers' %}">Customers</a>
+        <a href="{% url 'inventory:stock' %}">Stock</a>
+        <a href="{% url 'sales:sales_list' %}">Sales</a>
+        <a href="{% url 'reports:daily_report' %}">Daily report</a>
+        <a href="{% url 'reports:cash' %}">Cash drawer</a>
+        <a href="{% url 'billing:history' %}">Billing</a>
+      {% elif user.role == "cashier" %}
+        <a href="{% url 'sales:pos' %}">Sell (POS)</a>
+        <a href="{% url 'sales:sales_list' %}">My sales</a>
+        <a href="{% url 'reports:cash' %}">My cash drawer</a>
+        <a href="{% url 'catalog:customers' %}">Customers</a>
+      {% endif %}
+    </nav>
+    <form method="post" action="{% url 'accounts:logout' %}">
+      {% csrf_token %}
+      <button class="btn btn--ghost btn--block" type="submit">Log out</button>
+    </form>
+  </aside>
+  <div class="app__main">
+    <header class="topbar">
+      <button class="btn btn--ghost" type="button" data-toggle-sidebar aria-controls="sidebar" aria-expanded="false">Menu</button>
+      <span class="muted">{{ current_tenant.name }}</span>
+    </header>
+    {% if tenant_access_warning is not None %}
+      <div class="alert alert--warning" role="status">
+        Your subscription ends in {{ tenant_access_warning }} day(s).
+        <a href="{% url 'billing:renew' %}">Renew now</a>
+      </div>
+    {% endif %}
+    <main id="main" class="content">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</div>
+{% include "partials/toast_region.html" %}
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'js/app.js' %}" defer></script>
+{% endblock %}

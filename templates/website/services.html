@@ -1,0 +1,15 @@
+{% extends "website/base_site.html" %}
+{% block content %}
+<section class="container section">
+  <h1>Services to get your shop running</h1>
+  <p class="lead">Setup help, data import, training and support, included with your plan.</p>
+  <div class="grid grid--2">
+    <article class="card"><h2 class="h4">Onboarding and setup</h2><p>We create your shop, products and cashier accounts with you on a call.</p></article>
+    <article class="card"><h2 class="h4">Data import</h2><p>Send us your product list in a spreadsheet and we will import it.</p></article>
+    <article class="card"><h2 class="h4">Staff training</h2><p>A short video session for owners and cashiers covering sales, returns and cash closing.</p></article>
+    <article class="card"><h2 class="h4">Support</h2><p>Email and phone help during business hours.</p></article>
+    <article class="card"><h2 class="h4">Hardware guidance</h2><p>We advise on barcode scanners, thermal printers and cash drawers that work with the system.</p></article>
+  </div>
+  <div class="cta-row"><a class="btn btn--primary btn--lg" href="{% url 'website:contact' %}">Book a setup call</a></div>
+</section>
+{% endblock %}

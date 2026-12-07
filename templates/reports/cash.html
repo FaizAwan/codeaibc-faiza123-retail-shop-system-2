@@ -1,0 +1,32 @@
+{% extends "app_base.html" %}
+{% block title %}Cash drawer | POS Shop{% endblock %}
+{% block content %}
+<h1 class="h2">Cash drawer</h1>
+<section class="card" id="cash-open">
+  <h2 class="h4">Open session</h2>
+  <form id="open-form" class="form-inline" novalidate>
+    <label>Opening float (PKR) <input name="opening_float" type="number" step="0.01" min="0" required></label>
+    <button class="btn btn--primary" type="submit">Open</button>
+  </form>
+</section>
+<section class="card" id="cash-move" hidden>
+  <h2 class="h4">Cash in / out</h2>
+  <form id="move-form" class="form-inline" novalidate>
+    <label>Direction
+      <select name="direction"><option value="in">Cash in</option><option value="out">Cash out</option></select>
+    </label>
+    <label>Amount <input name="amount" type="number" step="0.01" min="0.01" required></label>
+    <label>Reason <input name="reason" type="text" maxlength="160" required></label>
+    <button class="btn btn--primary" type="submit">Record</button>
+  </form>
+  <h2 class="h4">Close session</h2>
+  <form id="close-form" class="form-inline" novalidate>
+    <label>Counted cash (PKR) <input name="counted_cash" type="number" step="0.01" min="0" required></label>
+    <button class="btn btn--danger" type="submit">Close drawer</button>
+  </form>
+  <p id="close-result" role="status"></p>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'js/cash.js' %}" defer></script>
+{% endblock %}

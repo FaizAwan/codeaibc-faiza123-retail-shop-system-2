@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block robots %}noindex,nofollow{% endblock %}
+{% block body %}
+<main id="main" class="invoice">
+  <h1 class="h2">Subscription invoice #{{ payment.pk }}</h1>
+  <p><strong>{{ payment.tenant.name }}</strong></p>
+  <p>Plan: Standard · Amount: PKR {{ payment.amount }} · Method: {{ payment.get_method_display }}</p>
+  <p>Status: {{ payment.get_status_display }} · Date: {{ payment.created_at|date:"d M Y" }}</p>
+  <button class="btn btn--primary no-print" type="button" onclick="window.print()">Print</button>
+</main>
+{% endblock %}

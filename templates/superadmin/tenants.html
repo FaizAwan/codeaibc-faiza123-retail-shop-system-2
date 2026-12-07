@@ -1,0 +1,21 @@
+{% extends "superadmin/base_admin.html" %}
+{% block content %}
+<h1 class="h2">Tenants</h1>
+<form method="get" class="search"><label><span class="visually-hidden">Search tenants</span>
+  <input type="search" name="q" value="{{ q }}" placeholder="Search by name"></label>
+  <button class="btn btn--ghost" type="submit">Search</button></form>
+<div class="table-wrap"><table class="table">
+  <thead><tr><th>Name</th><th>Status</th><th>Paid until</th><th></th></tr></thead>
+  <tbody>
+    {% for t in tenants %}
+    <tr>
+      <td>{{ t.name }}</td>
+      <td><span class="badge badge--{{ t.status }}">{{ t.get_status_display }}</span></td>
+      <td>{{ t.paid_until|date:"d M Y"|default:"—" }}</td>
+      <td><form method="post" action="{% url 'superadmin:extend_tenant' t.pk %}">{% csrf_token %}
+        <button class="btn btn--ghost" type="submit">+1 month</button></form></td>
+    </tr>
+    {% empty %}<tr><td colspan="4">No tenants.</td></tr>{% endfor %}
+  </tbody>
+</table></div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "app_base.html" %}
+{% block title %}Dashboard | POS Shop{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1 class="h2">Owner dashboard</h1>
+  <label>Date <input type="date" id="dash-date"></label>
+</div>
+<div class="grid grid--4" id="kpis" aria-live="polite">
+  <article class="card kpi"><span>Today's sales</span><strong data-kpi="sales_total">—</strong></article>
+  <article class="card kpi"><span>Sales count</span><strong data-kpi="sales_count">—</strong></article>
+  <article class="card kpi"><span>Average sale</span><strong data-kpi="average_sale">—</strong></article>
+  <article class="card kpi"><span>Cash / digital</span><strong data-kpi="cash_total">—</strong></article>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'js/dashboard.js' %}" defer></script>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "app_base.html" %}
+{% block title %}Customers | POS Shop{% endblock %}
+{% block content %}
+<h1 class="h2">Customers</h1>
+<label class="search">
+  <span class="visually-hidden">Search customers</span>
+  <input type="search" id="customer-search" placeholder="Search name or phone" autocomplete="off">
+</label>
+<ul class="list" id="customer-list" aria-live="polite"></ul>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'js/customers.js' %}" defer></script>
+{% endblock %}

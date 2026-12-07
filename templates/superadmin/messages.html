@@ -1,0 +1,16 @@
+{% extends "superadmin/base_admin.html" %}
+{% block content %}
+<h1 class="h2">Contact messages</h1>
+<ul class="list">
+  {% for m in messages_list %}
+  <li class="card">
+    <strong>{{ m.subject }}</strong> — {{ m.name }} &lt;{{ m.email }}&gt; · {{ m.created_at|date:"d M Y" }}
+    <p>{{ m.message }}</p>
+    <form method="post" action="{% url 'superadmin:message_read' m.pk %}" class="inline">{% csrf_token %}
+      <button class="btn btn--ghost" type="submit">{% if m.is_read %}Mark unread{% else %}Mark read{% endif %}</button></form>
+    <form method="post" action="{% url 'superadmin:message_delete' m.pk %}" class="inline">{% csrf_token %}
+      <button class="btn btn--danger" type="submit">Delete</button></form>
+  </li>
+  {% empty %}<li>No messages.</li>{% endfor %}
+</ul>
+{% endblock %}

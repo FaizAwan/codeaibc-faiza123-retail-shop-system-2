@@ -1,0 +1,34 @@
+{% extends "app_base.html" %}
+{% block title %}Renew subscription | POS Shop{% endblock %}
+{% block content %}
+<h1 class="h2">Your subscription has ended</h1>
+<p class="muted">Renew for PKR 6,000 per month to keep using POS Shop. Your data is safe.</p>
+
+<div class="grid grid--2">
+  <section class="card">
+    <h2 class="h4">Pay by bank transfer</h2>
+    <p>Transfer PKR 6,000 and upload the receipt. A super admin approves it within one business day.</p>
+    {% if user.role == "owner" %}
+    <form method="post" action="{% url 'billing:bank_proof' %}" enctype="multipart/form-data">
+      {% csrf_token %}
+      <div class="field">
+        <label for="{{ form.reference.id_for_label }}">Bank reference / transaction ID</label>
+        {{ form.reference }}
+      </div>
+      <div class="field">
+        <label for="{{ form.proof.id_for_label }}">Receipt (JPG, PNG, WEBP or PDF, max 5 MB)</label>
+        {{ form.proof }}
+      </div>
+      <button class="btn btn--primary" type="submit">Submit proof</button>
+    </form>
+    {% else %}
+    <p class="alert alert--warning">Please ask your shop owner to renew the subscription.</p>
+    {% endif %}
+  </section>
+  <section class="card">
+    <h2 class="h4">Card, JazzCash or EasyPaisa</h2>
+    <p>Online checkout uses your sandbox credentials from <code>.env</code>. Configure them to enable this option.</p>
+    <button class="btn btn--secondary" type="button" disabled aria-disabled="true">Coming soon in this build</button>
+  </section>
+</div>
+{% endblock %}

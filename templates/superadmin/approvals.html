@@ -1,0 +1,25 @@
+{% extends "superadmin/base_admin.html" %}
+{% block content %}
+<h1 class="h2">Bank transfer approvals</h1>
+<div class="table-wrap"><table class="table">
+  <thead><tr><th>Tenant</th><th>Reference</th><th>Amount</th><th>Proof</th><th>Action</th></tr></thead>
+  <tbody>
+    {% for p in payments %}
+    <tr>
+      <td>{{ p.tenant.name }}</td>
+      <td>{{ p.reference }}</td>
+      <td>PKR {{ p.amount }}</td>
+      <td><a href="{% url 'billing:proof' p.pk %}">Download</a></td>
+      <td>
+        <form method="post" action="{% url 'superadmin:approve_payment' p.pk %}" class="inline">{% csrf_token %}
+          <button class="btn btn--primary" type="submit">Approve</button></form>
+        <form method="post" action="{% url 'superadmin:reject_payment' p.pk %}" class="inline">{% csrf_token %}
+          <label class="visually-hidden" for="note-{{ p.pk }}">Rejection note</label>
+          <input id="note-{{ p.pk }}" name="note" type="text" maxlength="255" placeholder="Note">
+          <button class="btn btn--danger" type="submit">Reject</button></form>
+      </td>
+    </tr>
+    {% empty %}<tr><td colspan="5">Nothing awaiting approval.</td></tr>{% endfor %}
+  </tbody>
+</table></div>
+{% endblock %}

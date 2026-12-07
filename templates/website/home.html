@@ -1,0 +1,77 @@
+{% extends "website/base_site.html" %}
+{% block content %}
+<section class="hero container">
+  <div>
+    <p class="eyebrow">POS software for Pakistani retail shops</p>
+    <h1>Fast, simple POS for your shop. PKR 6,000/month.</h1>
+    <p class="lead">Barcode billing, receipts, stock, customers, reports and cash reconciliation, in one retail shop system your staff can learn in an afternoon.</p>
+    <div class="cta-row">
+      <a class="btn btn--primary btn--lg" href="{% url 'website:contact' %}">Start now</a>
+      <a class="btn btn--secondary btn--lg" href="{% url 'website:features' %}">See features</a>
+    </div>
+    <ul class="trust" aria-label="Payment methods">
+      <li>JazzCash</li><li>EasyPaisa</li><li>Card</li><li>Bank transfer</li>
+    </ul>
+  </div>
+  <div class="mockup" role="img" aria-label="POS sale screen mock-up showing cart and total">
+    <div class="mockup__bar"></div>
+    <div class="mockup__row"><span>Tapal Danedar 190g</span><span>PKR 320</span></div>
+    <div class="mockup__row"><span>Olpers Milk 1L</span><span>PKR 235</span></div>
+    <div class="mockup__total"><span>Total</span><strong>PKR 555</strong></div>
+  </div>
+</section>
+
+<section class="container section">
+  <h2>Why shop owners choose POS Shop</h2>
+  <div class="grid grid--3">
+    <article class="card"><h3>Scan and sell in seconds</h3><p>USB and Bluetooth barcode scanners work out of the box. Keyboard shortcuts keep the line moving.</p></article>
+    <article class="card"><h3>Stock that stays right</h3><p>Every sale reduces stock. Purchases and adjustments are logged with a reason.</p></article>
+    <article class="card"><h3>Cash that adds up</h3><p>Close your drawer and see the expected cash, the counted cash and the variance, matching your daily report.</p></article>
+  </div>
+</section>
+
+<section class="container section">
+  <h2>How it works in 3 steps</h2>
+  <ol class="steps">
+    <li><strong>Sign up</strong> with your shop details.</li>
+    <li><strong>Pay PKR 6,000</strong> by JazzCash, EasyPaisa, card or bank transfer.</li>
+    <li><strong>Start selling.</strong> Add products, invite cashiers and open your first cash session.</li>
+  </ol>
+</section>
+
+<section class="container section">
+  <div class="pricing card">
+    <h2>Standard plan</h2>
+    <p class="price">PKR 6,000<span> / month</span></p>
+    <ul>
+      <li>Unlimited products and sales</li>
+      <li>Multiple cashiers with roles</li>
+      <li>Daily reports and CSV export</li>
+      <li>Cash reconciliation and receipts</li>
+    </ul>
+    <a class="btn btn--primary btn--lg" href="{% url 'website:contact' %}">Sign up now</a>
+  </div>
+</section>
+
+<section class="container section">
+  <h2>What shop owners say</h2>
+  <p class="muted">Sample testimonials for illustration.</p>
+  <div class="grid grid--3">
+    <blockquote class="card">"Billing is faster and the closing cash finally matches the report."</blockquote>
+    <blockquote class="card">"My cashiers learned the POS screen on the first day."</blockquote>
+    <blockquote class="card">"Low-stock alerts saved us from running out of tea during Ramadan."</blockquote>
+  </div>
+</section>
+
+<section class="container section">
+  <h2>Frequently asked questions</h2>
+  <details class="faq"><summary>Does it work with a barcode scanner?</summary><p>Yes. USB and Bluetooth scanners type the code like a keyboard, and the sale screen adds the item.</p></details>
+  <details class="faq"><summary>Can I print receipts?</summary><p>Yes, on 80 mm thermal printers or A4 paper.</p></details>
+  <details class="faq"><summary>Is my data private?</summary><p>Each shop sees only its own data. Passwords are hashed and payments are verified.</p></details>
+</section>
+
+<section class="container section cta-final">
+  <h2>Run your shop with confidence</h2>
+  <a class="btn btn--primary btn--lg" href="{% url 'website:contact' %}">Start now</a>
+</section>
+{% endblock %}

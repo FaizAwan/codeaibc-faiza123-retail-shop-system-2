@@ -1,0 +1,15 @@
+{% extends "superadmin/base_admin.html" %}
+{% block content %}
+<h1 class="h2">Platform overview</h1>
+<nav class="cta-row" aria-label="Platform sections">
+  <a class="btn btn--ghost" href="{% url 'superadmin:tenants' %}">Tenants</a>
+  <a class="btn btn--ghost" href="{% url 'superadmin:approvals' %}">Approvals ({{ pending_approvals }})</a>
+  <a class="btn btn--ghost" href="{% url 'superadmin:messages' %}">Messages ({{ unread_messages }})</a>
+</nav>
+<div class="grid grid--4">
+  <article class="card kpi"><span>Tenants</span><strong>{{ tenant_count }}</strong></article>
+  <article class="card kpi"><span>Active</span><strong>{{ status_counts.active|default:0 }}</strong></article>
+  <article class="card kpi"><span>Monthly recurring (MRR)</span><strong>PKR {{ mrr }}</strong></article>
+  <article class="card kpi"><span>Payments this month</span><strong>PKR {{ payments_this_month }}</strong></article>
+</div>
+{% endblock %}

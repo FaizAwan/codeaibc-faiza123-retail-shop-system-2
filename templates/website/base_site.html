@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block body %}
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="{% url 'website:home' %}" aria-label="POS Shop home">POS Shop</a>
+    <nav aria-label="Primary">
+      <ul class="nav-list" id="nav-list">
+        <li><a href="{% url 'website:features' %}">Features</a></li>
+        <li><a href="{% url 'website:services' %}">Services</a></li>
+        <li><a href="{% url 'website:about' %}">About</a></li>
+        <li><a href="{% url 'website:contact' %}">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn--ghost" href="{% url 'accounts:login' %}">Login</a>
+      <a class="btn btn--primary" href="{% url 'website:contact' %}">Sign up</a>
+      <button class="btn btn--ghost nav-toggle" type="button" aria-expanded="false" aria-controls="nav-list" data-nav-toggle>Menu</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+  {% block content %}{% endblock %}
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <strong>POS Shop</strong>
+      <p class="muted">Point of sale software for Pakistani retail shops.</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="{% url 'website:features' %}">Features</a></li>
+        <li><a href="{% url 'website:services' %}">Services</a></li>
+        <li><a href="{% url 'website:about' %}">About</a></li>
+        <li><a href="{% url 'website:contact' %}">Contact</a></li>
+      </ul>
+    </nav>
+    <address>
+      Email: <a href="mailto:hello@posshop.pk">hello@posshop.pk</a><br>
+      Phone: <a href="tel:+923000000000">+92 300 0000000</a>
+    </address>
+  </div>
+  <p class="container muted">&copy; {% now "Y" %} POS Shop. All rights reserved.</p>
+</footer>
+{% endblock %}

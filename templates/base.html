@@ -1,0 +1,24 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ meta_title|default:"POS Shop" }}{% endblock %}</title>
+  <meta name="description" content="{{ meta_description|default:'' }}">
+  <link rel="canonical" href="{{ site_url }}{{ canonical_path|default:'/' }}">
+  <meta name="robots" content="{% block robots %}{{ robots|default:'index,follow' }}{% endblock %}">
+  <meta property="og:title" content="{{ meta_title|default:'POS Shop' }}">
+  <meta property="og:description" content="{{ meta_description|default:'' }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ site_url }}{{ canonical_path|default:'/' }}">
+  <link rel="preload" href="{% static 'fonts/inter-var.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  <script src="{% static 'js/fetch.js' %}" defer></script>
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  {% block body %}{% endblock %}
+  {% block scripts %}{% endblock %}
+</body>
+</html>

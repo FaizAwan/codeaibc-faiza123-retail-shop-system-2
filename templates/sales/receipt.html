@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block robots %}noindex,nofollow{% endblock %}
+{% block body %}
+<main id="main" class="receipt receipt--{{ paper }}">
+  <header class="receipt__head">
+    <h1 class="h4">{{ sale.tenant.name }}</h1>
+    <p>{{ sale.tenant.address }}</p>
+    <p>{{ sale.tenant.phone }}</p>
+  </header>
+  <p>Invoice #{{ sale.invoice_number }}<br>{{ sale.sold_at|date:"d M Y H:i" }}<br>Cashier: {{ sale.cashier.get_full_name|default:sale.cashier.username }}</p>
+  <table class="receipt__items">
+    <thead><tr><th>Item</th><th>Qty</th><th>Amount</th></tr></thead>
+    <tbody>
+      {% for i in items %}
+      <tr><td>{{ i.product_name }}</td><td>{{ i.quantity }}</td><td>{{ i.line_total }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <dl class="receipt__totals">
+    <div><dt>Subtotal</dt><dd>{{ sale.subtotal }}</dd></div>
+    <div><dt>Discount</dt><dd>{{ sale.discount }}</dd></div>
+    <div><dt>Tax</dt><dd>{{ sale.tax }}</dd></div>
+    <div><dt><strong>Total</strong></dt><dd><strong>PKR {{ sale.grand_total }}</strong></dd></div>
+  </dl>
+  <h2 class="h5">Payments</h2>
+  <ul>
+    {% for p in payments %}
+    <li>{{ p.get_method_display }}: {{ p.amount }}{% if p.change_given %} (change {{ p.change_given }}){% endif %}</li>
+    {% endfor %}
+  </ul>
+  <p class="receipt__thanks">Thank you for shopping with us!</p>
+  <div class="no-print cta-row">
+    <button class="btn btn--primary" type="button" onclick="window.print()">Print</button>
+    <a class="btn btn--ghost" href="{% url 'sales:pos' %}">New sale</a>
+  </div>
+</main>
+{% endblock %}

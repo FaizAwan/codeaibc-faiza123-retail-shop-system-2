@@ -1,0 +1,67 @@
+{% extends "app_base.html" %}
+{% block title %}Sell | POS Shop{% endblock %}
+{% block content %}
+<div class="pos" id="pos">
+  <section class="pos__catalog" aria-label="Find products">
+    <div class="pos__session" id="session-bar" role="status">Checking cash session…</div>
+    <label class="scan">
+      <span>Scan or type barcode <kbd>Enter</kbd></span>
+      <input id="barcode" type="text" autofocus autocomplete="off" inputmode="numeric">
+    </label>
+    <label class="search">
+      <span class="visually-hidden">Search product (F2)</span>
+      <input id="pos-search" type="search" placeholder="Search product (F2)" autocomplete="off">
+    </label>
+    <ul class="results" id="results" aria-live="polite"></ul>
+    <p class="shortcuts">F2 search · F9 pay · Esc close dialog</p>
+  </section>
+
+  <section class="pos__cart" aria-labelledby="cart-title">
+    <h2 id="cart-title" class="h4">Cart</h2>
+    <table class="table table--compact">
+      <thead><tr><th>Item</th><th>Qty</th><th>Amount</th></tr></thead>
+      <tbody id="cart-body"></tbody>
+    </table>
+    <dl class="totals" aria-live="polite">
+      <div><dt>Subtotal</dt><dd id="t-sub">0.00</dd></div>
+      <div><dt>Tax</dt><dd id="t-tax">0.00</dd></div>
+      <div class="totals__grand"><dt>Total</dt><dd id="t-total">0.00</dd></div>
+    </dl>
+    <button class="btn btn--primary btn--block btn--lg" type="button" id="pay-btn">Pay (F9)</button>
+    <button class="btn btn--ghost btn--block" type="button" id="clear-btn">Clear cart</button>
+  </section>
+</div>
+
+<dialog id="pay-dialog" aria-labelledby="pay-title">
+  <form method="dialog" id="pay-form">
+    <h2 id="pay-title" class="h4">Payment</h2>
+    <p>Total due: <strong id="due">0.00</strong></p>
+    <div class="field">
+      <label for="tendered">Cash tendered</label>
+      <input id="tendered" type="number" step="0.01" min="0">
+    </div>
+    <p>Change: <strong id="change">0.00</strong></p>
+    <div class="field">
+      <label for="pay-method">Method</label>
+      <select id="pay-method">
+        <option value="cash">Cash</option>
+        <option value="card">Card</option>
+        <option value="jazzcash">JazzCash</option>
+        <option value="easypaisa">EasyPaisa</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="pay-ref">Reference (optional)</label>
+      <input id="pay-ref" type="text" maxlength="120">
+    </div>
+    <p class="form__status" id="pay-status" role="alert"></p>
+    <div class="cta-row">
+      <button class="btn btn--ghost" type="button" data-close-dialog>Cancel</button>
+      <button class="btn btn--primary" type="submit" id="confirm-pay">Complete sale</button>
+    </div>
+  </form>
+</dialog>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'js/pos.js' %}" defer></script>
+{% endblock %}

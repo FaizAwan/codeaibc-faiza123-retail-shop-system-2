@@ -1,0 +1,16 @@
+{
+  "name": "posaas-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "node build.mjs",
+    "watch": "node build.mjs --watch"
+  },
+  "devDependencies": {
+    "@stylexjs/stylex": "0.9.3",
+    "@stylexjs/babel-plugin": "0.9.3",
+    "esbuild": "0.24.0",
+    "esbuild-plugin-stylex": "0.1.1",
+    "lightningcss": "1.28.0"
+  }
+}
